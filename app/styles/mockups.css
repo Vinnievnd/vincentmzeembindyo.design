@@ -572,6 +572,9 @@
    inside a compact browser window at every viewport. --- */
 .bf-shot { aspect-ratio: 16 / 10; overflow: hidden; }
 .bf-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+/* Website card only: taller crop so the About section + feature tabs
+   phone show, not just the hero. */
+.bf-shot.site-shot { aspect-ratio: 702 / 1346; }
 
 /* --- Pure-CSS radio toggle for the Admin Dashboard card's two
    screenshots (Home / Transactions) — no JS needed, works identically

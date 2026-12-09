@@ -802,7 +802,7 @@ export default function FortuneECashPage() {
               <div className="wf-label">Fortune eCash Website</div>
               <div className="browser-frame">
                 <div className="bf-bar"><span></span><span></span><span></span><div className="bf-url">fortunesacco.co.ke</div></div>
-                <div className="bf-shot">
+                <div className="bf-shot site-shot">
                   <img src="/work/fortune-ecash/ecash-website.png" alt="Fortune eCash marketing website" />
                 </div>
               </div>
