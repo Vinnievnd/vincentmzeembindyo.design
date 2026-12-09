@@ -576,23 +576,82 @@
    phone show, not just the hero. */
 .bf-shot.site-shot { aspect-ratio: 702 / 1346; }
 
-/* --- Pure-CSS radio toggle for the Admin Dashboard card's two
-   screenshots (Home / Transactions) — no JS needed, works identically
-   in the static HTML site. --- */
+/* --- Admin Dashboard card: 10 screens.
+   Mobile/tablet (stacked layout): one screen at a time, toggled by the
+   pure-CSS radio chips on top (no JS).
+   Desktop (side-by-side with the website card, see min-width:1101px):
+   chips hidden, all 10 screens shown in order as a 2-column grid that
+   fills the card's height; the website frame stretches to match. --- */
+.wf-pair > .wf-card, .wf-pair .browser-frame { min-width: 0; }
 .dash-toggle { position: relative; }
 .dash-toggle input[type="radio"] { position: absolute; opacity: 0; pointer-events: none; }
-.dash-tabs { display: flex; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--surface); }
+.dash-tabs {
+  display: flex; gap: 8px; padding: 10px 12px;
+  border-bottom: 1px solid var(--line); background: var(--surface);
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.dash-tabs::-webkit-scrollbar { display: none; }
 .dash-tab {
+  flex: 0 0 auto; white-space: nowrap;
   font-family: var(--font-sans); font-weight: 600; font-size: 12px;
   padding: 6px 14px; border-radius: 999px;
   background: #fff; border: 1px solid var(--line); color: var(--ink-2);
   cursor: pointer; user-select: none;
 }
-.dash-pane { display: none; }
-#dashHome:checked ~ .dash-pane.home,
-#dashTxns:checked ~ .dash-pane.txns { display: block; }
-#dashHome:checked ~ .dash-tabs label[for="dashHome"],
-#dashTxns:checked ~ .dash-tabs label[for="dashTxns"] { background: var(--green); border-color: var(--green); color: #fff; }
+.dash-pane { display: none; margin: 0; }
+.dash-pane .bf-shot { aspect-ratio: 1600 / 1324; }
+.dash-cap { display: none; }
+#dash1:checked ~ .dash-panes .dash-pane.p1,
+#dash2:checked ~ .dash-panes .dash-pane.p2,
+#dash3:checked ~ .dash-panes .dash-pane.p3,
+#dash4:checked ~ .dash-panes .dash-pane.p4,
+#dash5:checked ~ .dash-panes .dash-pane.p5,
+#dash6:checked ~ .dash-panes .dash-pane.p6,
+#dash7:checked ~ .dash-panes .dash-pane.p7,
+#dash8:checked ~ .dash-panes .dash-pane.p8,
+#dash9:checked ~ .dash-panes .dash-pane.p9,
+#dash10:checked ~ .dash-panes .dash-pane.p10 { display: block; }
+#dash1:checked ~ .dash-tabs label[for="dash1"],
+#dash2:checked ~ .dash-tabs label[for="dash2"],
+#dash3:checked ~ .dash-tabs label[for="dash3"],
+#dash4:checked ~ .dash-tabs label[for="dash4"],
+#dash5:checked ~ .dash-tabs label[for="dash5"],
+#dash6:checked ~ .dash-tabs label[for="dash6"],
+#dash7:checked ~ .dash-tabs label[for="dash7"],
+#dash8:checked ~ .dash-tabs label[for="dash8"],
+#dash9:checked ~ .dash-tabs label[for="dash9"],
+#dash10:checked ~ .dash-tabs label[for="dash10"] { background: var(--green); border-color: var(--green); color: #fff; }
+#dash1:focus-visible ~ .dash-tabs label[for="dash1"],
+#dash2:focus-visible ~ .dash-tabs label[for="dash2"],
+#dash3:focus-visible ~ .dash-tabs label[for="dash3"],
+#dash4:focus-visible ~ .dash-tabs label[for="dash4"],
+#dash5:focus-visible ~ .dash-tabs label[for="dash5"],
+#dash6:focus-visible ~ .dash-tabs label[for="dash6"],
+#dash7:focus-visible ~ .dash-tabs label[for="dash7"],
+#dash8:focus-visible ~ .dash-tabs label[for="dash8"],
+#dash9:focus-visible ~ .dash-tabs label[for="dash9"],
+#dash10:focus-visible ~ .dash-tabs label[for="dash10"] { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (min-width: 1101px) {
+  .wf-pair .site-card .browser-frame,
+  .wf-pair .admin-card .browser-frame { flex: 1; display: flex; flex-direction: column; }
+  /* Website shot fills whatever height the admin grid sets */
+  .wf-pair .site-card .bf-shot.site-shot { aspect-ratio: auto; flex: 1; position: relative; min-height: 0; }
+  .wf-pair .site-card .bf-shot.site-shot img { position: absolute; inset: 0; }
+  .admin-card .dash-tabs { display: none; }
+  .admin-card .dash-panes {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px;
+    padding: 14px; background: var(--surface);
+  }
+  .admin-card .dash-pane { display: block; }
+  .admin-card .dash-pane .bf-shot { border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .admin-card .dash-cap {
+    display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px;
+    font-family: var(--font-sans); font-weight: 600; font-size: 11.5px; color: var(--ink-2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .admin-card .dash-cap span { font-family: var(--font-mono); font-size: 10px; color: var(--ink-3); }
+}
 
 /* Website mockup */
 .site {
@@ -997,3 +1056,14 @@
   .ds-tab { padding: 6px 10px; font-size: 11.5px; }
   .ab-table { font-size: 11px; }
 }
+
+/* --- Auto-sliding screenshot carousel inside a .wf-card (AgriFlow
+   Screens & Prototypes). Each slide is a full device-mockup PNG; the
+   track slides horizontally with an ease-in-out curve. The drop-shadow
+   moves to the viewport so it isn't clipped by overflow:hidden. --- */
+.wf-slider { position: relative; overflow: hidden; aspect-ratio: 5652 / 11960; filter: drop-shadow(0 10px 18px rgba(0,0,0,.22)); }
+.wf-slider .wf-slider-track { display: flex; height: 100%; transition: transform .9s cubic-bezier(.65,0,.35,1); will-change: transform; }
+.wf-slider .wf-slider-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; filter: none; }
+.wf-slider-dots { display: flex; gap: 6px; justify-content: center; margin-top: -4px; }
+.wf-slider-dots span { width: 6px; height: 6px; border-radius: 999px; background: var(--line); transition: width .4s cubic-bezier(.65,0,.35,1), background .4s ease; }
+.wf-slider-dots span.on { width: 16px; background: var(--gold); }

@@ -12,4 +12,8 @@
 @import "./styles/brand.css";
 @import "./styles/showcase.css";
 @import "./styles/projects.css";
-@import "./styles/toedur.css";
+@import "./styles/fortune-ds.css";
+
+
+/* Serif font: loaded from Google Fonts in app/layout.js (see note there). */
+html { --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, serif; }

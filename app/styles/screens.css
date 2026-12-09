@@ -20,6 +20,10 @@
 .scr-bar i:nth-child(1){background:#f47979}.scr-bar i:nth-child(2){background:#f5c25b}.scr-bar i:nth-child(3){background:#58c585}
 .scr-url{margin-left:10px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 12px;font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
 .scr-body{padding:clamp(16px,2.2vw,26px);min-height:clamp(320px,38vw,460px);display:flex;flex-direction:column;gap:clamp(12px,1.6vw,18px)}
+/* real screenshot in place of .scr-body, and journey labels between chip groups */
+.scr-shot{display:block;width:100%;height:auto}
+.scr-tab-group{flex-basis:100%;padding:10px 10px 2px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.scr-tab-group:first-child{padding-top:4px}
 
 /* page chrome */
 .sp-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}

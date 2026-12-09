@@ -1027,3 +1027,44 @@ body[data-screen-label="Fortune eCash Project v2"] .cs-2 .cs-swatch{background:v
   .metrics-bar { gap: 12px; }
   .mb-pills { width: 100%; }
 }
+
+/* Design Comparison — real device mockups (frame baked into PNG) */
+.cmp-shots { display: flex; justify-content: center; gap: 20px; }
+.cmp-shots figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; flex: 1 1 0; max-width: 220px; min-width: 0; }
+.cmp-shots figcaption { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.cmp-shot { display: block; width: 100%; max-width: 260px; height: auto; filter: drop-shadow(0 14px 22px rgba(0,0,0,.18)); }
+.cmp-shots.two .cmp-shot { max-width: 220px; }
+@media (max-width: 640px) {
+  .cmp-shots.two { gap: 12px; }
+}
+
+/* Marketing Assets — OOH & story sliders, Instagram stack */
+.ma-ooh, .ma-ig, .ma-story { min-width: 0; }
+.ma-slider { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ma-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: 10px; flex: 1; min-height: 0;
+}
+.ma-track::-webkit-scrollbar { display: none; }
+.ma-slide { flex: 0 0 100%; margin: 0; scroll-snap-align: start; position: relative; display: flex; }
+.ma-slide img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 10px; }
+.ma-slider.ooh .ma-slide { aspect-ratio: 4 / 5; }
+.ma-slider.story .ma-slide { aspect-ratio: 9 / 16; }
+.ma-slide figcaption {
+  position: absolute; left: 10px; bottom: 10px; font-size: 11.5px; font-weight: 600;
+  background: rgba(0,0,0,.55); color: #fff; padding: 4px 10px; border-radius: 999px;
+}
+.ma-nav {
+  position: absolute; top: calc(50% - 30px); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(255,255,255,.92); color: var(--ink); font-size: 22px; line-height: 1;
+  cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.18); display: grid; place-items: center;
+}
+.ma-nav.prev { left: 10px; } .ma-nav.next { right: 10px; }
+.ma-dots { display: flex; justify-content: center; gap: 6px; padding-top: 10px; }
+.ma-dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+.ma-dot.on { background: var(--green); width: 18px; border-radius: 4px; }
+.ma-ig-stack { display: flex; flex-direction: column; gap: 10px; }
+.ma-ig-stack img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.ma-playstore { grid-column: span 2; min-width: 0; justify-content: center; }
+.ma-banner-img { width: 100%; height: auto; display: block; border-radius: 10px; }
+@media (max-width: 640px) { .ma-playstore { grid-column: auto; } }
