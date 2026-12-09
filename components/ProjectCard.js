@@ -9,6 +9,13 @@ function Thumb({ project }) {
       </div>
     );
   }
+  if (thumb.type === "cover") {
+    return (
+      <div className="thumb cover">
+        <img src={thumb.src} alt={thumb.alt} loading="lazy" />
+      </div>
+    );
+  }
   if (thumb.type === "browser") {
     return (
       <div className={`thumb ${thumb.variant}`}>
